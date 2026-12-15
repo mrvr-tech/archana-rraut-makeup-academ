@@ -1,0 +1,731 @@
+/* ==========================================================================
+   Products Storefront Styles (Swiss Beauty-inspired Header, Cards & Cart)
+   Scoped solely to products.html so existing studio pages remain untouched.
+   ========================================================================== */
+
+:root {
+  --sb-black: #0a0a0a;
+  --sb-pink: #eb1c76;
+  --sb-pink-hover: #cf1465;
+  --sb-amber: #ffae19;
+  --sb-gold-pill: #ffd95a;
+  --sb-green-bg: #dff5d8;
+  --sb-green-text: #1c7c2c;
+  --sb-badge-green: #72e06a;
+  --sb-bg: #fdfaf7;
+  --sb-border: #ece6e1;
+  --sb-text: #181818;
+  --sb-muted: #5a5a5a;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body.products-page {
+  margin: 0;
+  background-color: var(--sb-bg);
+  color: var(--sb-text);
+  font-family: 'DM Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  overflow-x: hidden;
+}
+
+/* Reuse top Awwwards-style news ticker cleanly on Products page */
+.news-ticker {
+  width: 100%;
+  height: 36px;
+  background-color: #efe4e0;
+  border-bottom: 1px solid rgba(43, 33, 31, 0.12);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+}
+
+.news-ticker__link {
+  display: flex;
+  width: 100%;
+  color: #2b211f;
+  text-decoration: none;
+  overflow: hidden;
+}
+
+.news-ticker__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  animation: newsTickerScroll 34s linear infinite;
+}
+
+.news-ticker:hover .news-ticker__track {
+  animation-play-state: paused;
+}
+
+.news-ticker__group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.news-ticker__item {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding-right: 42px;
+  white-space: nowrap;
+  font-size: 12.5px;
+}
+
+.news-ticker__strong {
+  font-weight: 700;
+}
+
+.news-ticker__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(43, 33, 31, 0.45);
+  font-size: 10px;
+}
+
+.news-ticker__text {
+  color: #5f504c;
+}
+
+@keyframes newsTickerScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* Swiss Beauty Black Storefront Header */
+.sb-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background-color: var(--sb-black);
+  color: #ffffff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.sb-header__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.sb-brand-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.sb-logo {
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.sb-back-link {
+  color: #d6c8c3;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.sb-back-link:hover {
+  background-color: #ffffff;
+  color: var(--sb-black);
+}
+
+.sb-nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sb-nav button {
+  background: none;
+  border: none;
+  color: #e5e5e5;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 8px 2px;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+  white-space: nowrap;
+}
+
+.sb-nav button:hover,
+.sb-nav button.is-active {
+  color: #ffffff;
+  border-bottom-color: var(--sb-pink);
+}
+
+.sb-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sb-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background-color: #ffffff;
+  color: var(--sb-black);
+  border-radius: 999px;
+  padding: 6px 14px;
+  width: 220px;
+}
+
+.sb-search input {
+  border: none;
+  outline: none;
+  background: transparent;
+  width: 100%;
+  font-family: inherit;
+  font-size: 13px;
+  color: var(--sb-black);
+}
+
+.sb-icon-btn {
+  position: relative;
+  background: none;
+  border: none;
+  color: #ffffff;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px;
+  text-decoration: none;
+}
+
+.sb-cart-badge {
+  position: absolute;
+  top: -2px;
+  right: -4px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 999px;
+  background-color: var(--sb-pink);
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Sub-nav back to studio pages */
+.studio-subbar {
+  background-color: #f6f1ed;
+  border-bottom: 1px solid #e7ded8;
+  padding: 10px 24px;
+}
+
+.studio-subbar__inner {
+  max-width: 1360px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12.5px;
+  color: #5f504c;
+}
+
+.studio-subbar__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.studio-subbar__links a {
+  color: #2b211f;
+  text-decoration: none;
+  font-weight: 500;
+  text-transform: uppercase;
+  font-size: 11px;
+  letter-spacing: 0.1em;
+}
+
+.studio-subbar__links a.is-active,
+.studio-subbar__links a:hover {
+  color: #b07a6e;
+}
+
+/* Storefront Main & Grid */
+.sb-main {
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 34px 24px 72px;
+}
+
+.sb-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.sb-toolbar h1 {
+  margin: 0;
+  font-family: 'Bodoni Moda', Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3vw, 2.6rem);
+  color: #2b211f;
+}
+
+.sb-toolbar p {
+  margin: 4px 0 0;
+  color: var(--sb-muted);
+  font-size: 0.94rem;
+}
+
+.sb-count {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #5f504c;
+}
+
+.sb-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+/* Swiss Beauty Product Card */
+.sb-card {
+  background-color: #ffffff;
+  border: 1px solid var(--sb-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.sb-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.08);
+}
+
+.sb-card__timer {
+  background: linear-gradient(90deg, #ff9900, #ffb703);
+  color: #1c1400;
+  font-size: 11.5px;
+  font-weight: 600;
+  text-align: center;
+  padding: 6px 10px;
+  letter-spacing: 0.02em;
+}
+
+.sb-card__media {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  background-color: #ffffff;
+  padding: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.35s ease;
+}
+
+.sb-card:hover .sb-card__media img {
+  transform: scale(1.04);
+}
+
+.sb-card__stock {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: var(--sb-badge-green);
+  color: #0e380b;
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.sb-card__shades {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background-color: #ffffff;
+  border: 1px solid #e5d8d3;
+  color: #4f3d39;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 999px;
+}
+
+.sb-card__body {
+  padding: 10px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  flex-grow: 1;
+}
+
+.sb-card__tag {
+  width: 100%;
+  background: linear-gradient(90deg, #ffd44d, #ffe680);
+  color: #2b211f;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 999px;
+  margin-bottom: 10px;
+}
+
+.sb-card__title {
+  margin: 0 0 6px;
+  font-size: 0.98rem;
+  font-weight: 700;
+  color: var(--sb-text);
+  line-height: 1.35;
+  text-decoration: none;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.7em;
+}
+
+.sb-card__title:hover {
+  color: var(--sb-pink);
+}
+
+.sb-card__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--sb-muted);
+  margin-bottom: 8px;
+}
+
+.sb-star {
+  color: #f47c8e;
+}
+
+.sb-verified {
+  color: #239b56;
+  font-weight: 700;
+}
+
+.sb-card__prices {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 8px;
+}
+
+.sb-price-mrp {
+  font-size: 12.5px;
+  color: #888888;
+  text-decoration: line-through;
+}
+
+.sb-price-sale {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--sb-black);
+}
+
+.sb-price-off {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--sb-green-text);
+}
+
+.sb-prepaid-pill {
+  background-color: var(--sb-green-bg);
+  color: var(--sb-green-text);
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 12px;
+  border-radius: 999px;
+  margin-bottom: 14px;
+}
+
+.sb-add-btn {
+  width: 100%;
+  margin-top: auto;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 10px;
+  background-color: var(--sb-pink);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.sb-add-btn:hover {
+  background-color: var(--sb-pink-hover);
+}
+
+.sb-add-btn.is-added {
+  background-color: #2b211f;
+}
+
+/* Cart Drawer */
+.cart-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 300;
+  background-color: rgba(0, 0, 0, 0.52);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease;
+}
+
+.cart-backdrop.is-open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.cart-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 310;
+  width: 100%;
+  max-width: 420px;
+  background-color: #ffffff;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  transform: translateX(100%);
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cart-drawer.is-open {
+  transform: translateX(0);
+}
+
+.cart-drawer__head {
+  background-color: var(--sb-black);
+  color: #ffffff;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cart-drawer__head h2 {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cart-close {
+  background: none;
+  border: none;
+  color: #ffffff;
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.cart-items {
+  flex-grow: 1;
+  overflow-y: auto;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cart-empty {
+  text-align: center;
+  padding: 48px 16px;
+  color: var(--sb-muted);
+}
+
+.cart-item {
+  display: grid;
+  grid-template-columns: 68px 1fr;
+  gap: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid #eeeeee;
+  align-items: center;
+}
+
+.cart-item img {
+  width: 68px;
+  height: 68px;
+  object-fit: contain;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  padding: 4px;
+}
+
+.cart-item__title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  margin: 0 0 4px;
+}
+
+.cart-item__price {
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--sb-pink);
+}
+
+.cart-item__controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 8px;
+}
+
+.qty-box {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #dddddd;
+  border-radius: 6px;
+}
+
+.qty-box button {
+  background: none;
+  border: none;
+  padding: 3px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.qty-box span {
+  padding: 0 8px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.cart-remove {
+  background: none;
+  border: none;
+  font-size: 11.5px;
+  color: #888888;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.cart-drawer__foot {
+  border-top: 1px solid #eeeeee;
+  padding: 18px 22px 24px;
+  background-color: #fafafa;
+}
+
+.cart-subtotal {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 14px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.cart-order-btn {
+  display: block;
+  width: 100%;
+  text-align: center;
+  padding: 13px 18px;
+  border-radius: 10px;
+  background-color: var(--sb-pink);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: none;
+  cursor: pointer;
+}
+
+.cart-order-btn:hover {
+  background-color: var(--sb-pink-hover);
+}
+
+@media (max-width: 1120px) {
+  .sb-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .sb-nav {
+    display: none;
+  }
+}
+
+@media (max-width: 780px) {
+  .sb-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+  .sb-search {
+    display: none;
+  }
+}
+
+@media (max-width: 480px) {
+  .sb-grid {
+    grid-template-columns: 1fr;
+  }
+  .sb-back-link {
+    display: none;
+  }
+  .sb-logo {
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+  }
+}
