@@ -1,0 +1,23 @@
+{
+  "name": "archana-rraut-makeup-academy",
+  "version": "1.0.0",
+  "description": "Archana Rraut Makeup Academy - Beauty, Makeup & Hair Studio",
+  "main": "products.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mrvr-tech/archana-rraut-makeup-academ.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/mrvr-tech/archana-rraut-makeup-academ/issues"
+  },
+  "homepage": "https://github.com/mrvr-tech/archana-rraut-makeup-academ#readme",
+  "dependencies": {
+    "@vercel/speed-insights": "^2.1.1"
+  }
+}
