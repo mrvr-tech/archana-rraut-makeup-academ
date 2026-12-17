@@ -678,6 +678,97 @@ textarea:focus-visible {
   color: var(--rose);
 }
 
+/* 3b. Looks Auto-Sliding Showcase */
+.looks-viewport {
+  overflow: hidden;
+  width: 100%;
+  padding: 8px 0 18px;
+  mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+}
+
+.looks-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: looksAutoSlide 34s linear infinite;
+}
+
+.looks-viewport:hover .looks-track,
+.looks-viewport:focus-within .looks-track {
+  animation-play-state: paused;
+}
+
+.looks-group {
+  display: flex;
+  align-items: stretch;
+  gap: 28px;
+  padding-right: 28px;
+}
+
+.look-card {
+  flex: 0 0 clamp(250px, 27vw, 330px);
+  display: flex;
+  flex-direction: column;
+}
+
+.look-card__media {
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: var(--powder);
+  border: 1px solid rgba(43, 33, 31, 0.08);
+  box-shadow: 0 16px 38px rgba(43, 33, 31, 0.07);
+  margin-bottom: 16px;
+}
+
+.look-card__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 12%;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.look-card:hover .look-card__media img {
+  transform: scale(1.04);
+}
+
+.look-card__tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--rose);
+  margin-bottom: 6px;
+}
+
+.look-card__title {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 400;
+  margin: 0 0 6px;
+  color: var(--mocha);
+}
+
+.look-card__desc {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+}
+
+@keyframes looksAutoSlide {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
 /* 4. Price List */
 .price-card {
   background-color: var(--surface-card);
@@ -2432,6 +2523,19 @@ textarea:focus-visible {
 
   .price-card {
     padding: 30px 22px;
+  }
+
+  .looks-group {
+    gap: 18px;
+    padding-right: 18px;
+  }
+
+  .look-card {
+    flex: 0 0 250px;
+  }
+
+  .looks-track {
+    animation-duration: 28s;
   }
 
   .footer-bottom {
